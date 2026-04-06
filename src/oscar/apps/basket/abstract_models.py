@@ -766,6 +766,13 @@ class AbstractLine(models.Model):
             )
         return super().save(*args, **kwargs)
 
+    def delete(self, *args, **kwargs):
+        if not self.basket.can_be_edited:
+            raise PermissionDenied(
+                _("You cannot modify a %s basket") % (self.basket.status.lower(),)
+            )
+        return super().delete(*args, **kwargs)
+
     # =============
     # Offer methods
     # =============

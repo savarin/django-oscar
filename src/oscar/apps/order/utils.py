@@ -62,6 +62,10 @@ class OrderCreator(object):
         """
         if basket.is_empty:
             raise ValueError(_("Empty baskets cannot be submitted"))
+        if not basket.is_tax_known:
+            raise ValueError(
+                _("Tax must be known for all basket lines before placing an order")
+            )
         if not order_number:
             generator = OrderNumberGenerator()
             order_number = generator.order_number(basket)
