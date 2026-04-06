@@ -383,6 +383,11 @@ class AbstractBasket(models.Model):
         """
         Freezes the basket so it cannot be modified.
         """
+        if self.status != self.OPEN:
+            raise PermissionDenied(
+                _("A basket can only be frozen when it is open (current status: %s)")
+                % self.status
+            )
         self.status = self.FROZEN
         self.save()
 
@@ -392,6 +397,11 @@ class AbstractBasket(models.Model):
         """
         Unfreezes a basket so it can be modified again
         """
+        if self.status != self.FROZEN:
+            raise PermissionDenied(
+                _("A basket can only be thawed when it is frozen (current status: %s)")
+                % self.status
+            )
         self.status = self.OPEN
         self.save()
 
@@ -401,6 +411,11 @@ class AbstractBasket(models.Model):
         """
         Mark this basket as submitted
         """
+        if self.status not in (self.OPEN, self.FROZEN):
+            raise PermissionDenied(
+                _("A basket can only be submitted when it is open or frozen (current status: %s)")
+                % self.status
+            )
         self.status = self.SUBMITTED
         self.date_submitted = now()
         self.save()

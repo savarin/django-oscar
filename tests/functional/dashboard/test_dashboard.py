@@ -146,10 +146,10 @@ class TestDashboardIndexStatsForNonStaffUser(WebTestCase):
         create_order(basket=basket1, user=customer)
         basket2 = create_basket(empty=True)
         basket2.add_product(product1)
-        basket2 = create_basket(empty=True)
-        basket2.add_product(product2)
         for i in range(9):
-            create_order(basket=basket2, user=customer, number="1000%s" % i)
+            basket = create_basket(empty=True)
+            basket.add_product(product2)
+            create_order(basket=basket, user=customer, number="1000%s" % i)
         stockrecord1 = product1.stockrecords.first()
         stockrecord2 = product2.stockrecords.first()
         self.partner1 = stockrecord1.partner
